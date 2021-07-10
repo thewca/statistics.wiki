@@ -2,7 +2,7 @@ This project is still in progress so things can change until we have a stable ve
 
 # Deploying the frontend
 
-You can deploy the frontend by simply merging code into the main branch. Travis will take care of the rest for you. But if you really want to deploy manually, you can
+You can deploy the frontend by simply merging code into the main branch. GH Actions will take care of the rest for you. But if you really want to deploy manually, you can
 
 * `cd client` to navigate to the client folder
 * Set environment variables with `export PUBLIC_URL=$public_url` and `export REACT_APP_BASE_URL=$base_url`
