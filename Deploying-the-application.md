@@ -34,7 +34,7 @@ Backend runs as an ECS task.
             --deployment-group-name ${{ secrets.DEPLOYMENT_GROUP }} \
             --s3-location ${{ secrets.S3_LOCATION }}
 
-# Deploy cron
+# Deploying cron
 
 Cron image is really simple and it probably won't change much. The image is built on top of the [cron script](https://github.com/thewca/statistics/blob/main/scripts/cron.sh). It clones this repository and executes some scripts. Changes to the other scripts will be reflected to the cron, even using the same image, because it clones the repository and executes scripts from the main branch.
 
