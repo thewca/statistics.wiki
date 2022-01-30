@@ -5,14 +5,32 @@ This project is still in progress so things can change until we have a stable ve
 You can deploy the frontend by simply merging code into the main branch. GH Actions will take care of the rest for you. But if you really want to deploy manually, you can
 
 * `cd client` to navigate to the client folder
-* Set environment variables with `export PUBLIC_URL=$public_url` and `export REACT_APP_BASE_URL=$base_url`
+* Set environment variables with `export PUBLIC_URL='https://statistics.worldcubeassociation.org/'` and `export REACT_APP_BASE_URL='https://statistics-api.worldcubeassociation.org'`
 * Install and package with `yarn install && yarn build`
-* Deploy with `aws s3 cp build s3://BUCKET-NAME --recursive`
+* Deploy with `aws s3 cp build s3://{{BUCKET-NAME}} --recursive`
 
-## TODO
-
-Once domains are all set, we can creante an `.env` file with the variables in it.
+After deploying, you can create an invalidation for cloudfront replication.
 
 # Deploying the backend
 
-The backend application currently live in an EC2 instance and it's being deployed manually.
+Backend runs as an ECS task.
+
+* Build a new server image
+    cd server
+    ./gradlew build -x test
+    docker build -t thewca/statistics-server .
+* Push a new image to [Docker Hub](https://hub.docker.com/r/thewca/statistics-server)
+* Create a deploy
+
+          aws deploy create-deployment \
+            --application-name ${{ secrets.APPLICATION_NAME }} \
+            --deployment-group-name ${{ secrets.DEPLOYMENT_GROUP }} \
+            --s3-location ${{ secrets.S3_LOCATION }}
+
+# Deploy cron
+
+Cron image is really simple and it probably won't change much. The image is built on top of the cron script
+
+* Build a new cron image (from the root)
+    docker build -t thewca/statistics-server .
+* Push the new image to [Docker Hub](https://hub.docker.com/r/thewca/statistics-cron)
