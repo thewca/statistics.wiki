@@ -77,13 +77,13 @@ queries:
 
 - Start the server
 
-    cd server
-    ./gradlew bootRun
+        cd server
+        ./gradlew bootRun
 
 - You can optionally start the frontend to check your statistics
 
-    cd client
-    yarn start:local
+        cd client
+        yarn start:local
 
 - Go to http://localhost:8080/swagger-ui/index.html#/statistics-controller-impl/generateFromSqlUsingPOST, click try it out
 
