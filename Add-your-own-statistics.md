@@ -99,13 +99,13 @@ https://statistics-api.worldcubeassociation.org/swagger-ui/index.html#/statistic
 
 - Start the server
 
-    cd server
-    ./gradlew bootRun
+        cd server
+        ./gradlew bootRun
 
 - You can optionally start the frontend to check your statistics
 
-    cd client
-    yarn start:local
+        cd client
+        yarn start:local
 
 - Write your software in any programming language you like following the structure documented in
 
